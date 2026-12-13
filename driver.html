@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Mobilize · Runs{% endblock %}
+{% block body %}
+<header class="top"><div class="wrap"><div class="logo"><i></i>MOBILIZE</div><div class="spacer"></div><span class="who">{{ user['name'] }}</span><button class="link" onclick="logout()">Sign out</button></div></header>
+<main class="wrap" id="app"><div class="empty">Loading…</div></main>
+{% endblock %}
+{% block scripts %}<script src="/static/driver.js"></script>{% endblock %}

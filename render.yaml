@@ -1,0 +1,30 @@
+# Render blueprint. A persistent disk is required so the database survives restarts
+# (Render charges for disks and for always-on services: check current pricing).
+services:
+  - type: web
+    name: mobilize-pilot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 4 -b 0.0.0.0:$PORT "app:get_app()"
+    healthCheckPath: /healthz
+    disk:
+      name: mobilize-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/mobilize.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_TZ
+        value: America/Chicago
+      - key: SMS_PROVIDER
+        value: mock
+      - key: PUBLIC_URL
+        sync: false          # set to https://your-app.onrender.com after the first deploy
+      - key: BOOTSTRAP_NAME
+        sync: false
+      - key: BOOTSTRAP_PHONE
+        sync: false
+      - key: BOOTSTRAP_PIN
+        sync: false

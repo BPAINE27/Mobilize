@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Mobilize · Dispatch{% endblock %}
+{% block body %}
+<header class="top"><div class="wrap wide">
+  <div class="logo"><i></i>MOBILIZE</div><div class="spacer"></div><span class="who">{{ user['name'] }}</span><button class="link" onclick="logout()">Sign out</button>
+</div><div class="wrap wide"><nav class="tabs" id="tabs"></nav></div></header>
+<main class="wrap wide" id="app"><div class="empty">Loading…</div></main>
+{% endblock %}
+{% block scripts %}<script src="/static/dispatch.js"></script>{% endblock %}
